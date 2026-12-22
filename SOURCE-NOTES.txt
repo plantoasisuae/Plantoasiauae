@@ -1,0 +1,12 @@
+SOURCE AUDIT NOTES
+==================
+
+Original upload: plantoasisuae.zip
+
+Observed contents: index.html, style.css, script.js, README.txt, image-map.txt, DOMAIN-SETUP.txt, and images/ with 28 image files. The README described assets/images/ and assets/originals/ but those directories were absent from the actual archive.
+
+Before repair, static reference scan found 54 missing local image references. This package repairs the image folder structure, generates optimized WebP assets from supplied originals, updates the gallery to use only supplied photos, and preserves every original uploaded image byte-for-byte in assets/originals/.
+
+No changes were made to the listed plant prices, WhatsApp number, business location, or customer enquiry flow.
+
+Checks performed after repair: JavaScript syntax check, local image-reference existence, duplicate HTML IDs, prohibited-word scan, and ZIP integrity. Real-device visual testing and live Cloudflare deployment were not performed.
