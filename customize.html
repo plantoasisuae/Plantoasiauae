@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customize Products - Plant Oasis UAE</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f4f7f4;margin:0;padding:16px;color:#17351f}
+h1{font-size:24px} .card{background:#fff;border-radius:14px;padding:16px;margin:14px 0;box-shadow:0 2px 10px #0002}
+label{font-weight:bold;display:block;margin-top:12px} input,textarea{width:100%;padding:11px;margin-top:6px;border:1px solid #bbb;border-radius:9px;box-sizing:border-box;font-size:16px}
+button{background:#1d7a35;color:#fff;border:0;padding:13px 18px;border-radius:10px;font-size:16px;margin:8px 6px 8px 0}
+.del{background:#c62828}.add{background:#1565c0}.save{width:100%;font-size:19px;padding:16px}
+img{width:90px;height:90px;object-fit:cover;border-radius:10px;margin:6px 6px 0 0}
+small{color:#555}.row{display:flex;align-items:center;gap:10px}.row input{width:auto}
+</style>
+</head>
+<body>
+<h1>🌴 Customize Products</h1>
+<p>Yahan se product add, delete aur edit karo. Save karne ke baad website khud update ho jayegi.</p>
+
+<div class="card">
+<label>GitHub Token (tumhara secret password)</label>
+<input id="token" type="password" placeholder="Token yahan paste karo">
+<small>Ye sirf tumhare phone mein save hoga. Kisi ko mat bhejna.</small>
+<button onclick="saveToken()">Token Save Karo</button>
+</div>
+
+<button class="add" onclick="addProduct()">+ Naya Product Add Karo</button>
+<div id="list">Loading...</div>
+<button class="save" onclick="saveAll()">💾 Save Karo - Website Update Karo</button>
+<p id="msg"></p>
+
+<script>
+const OWNER="plantoasisuae", REPO="Plantoasiauae", BRANCH="main";
+let data={products:[]};
+document.getElementById('token').value=localStorage.getItem('gh_token')||'';
+function saveToken(){localStorage.setItem('gh_token',document.getElementById('token').value.trim());alert('Token save ho gaya ✅');}
+function token(){return document.getElementById('token').value.trim();}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+
+async function load(){
+  const r=await fetch('products.json?v='+Date.now());
+  data=await r.json(); render();
+}
+function render(){
+  document.getElementById('list').innerHTML=data.products.map((p,i)=>`
+  <div class="card">
+    <h2>${i+1}. ${esc(p.name)}</h2>
+    ${(p.images||[]).map(im=>`<img src="${esc(im)}">`).join('')}
+    <label>Product ka Naam</label>
+    <input value="${esc(p.name)}" onchange="data.products[${i}].name=this.value">
+    <label>Description</label>
+    <textarea rows="3" onchange="data.products[${i}].description=this.value">${esc(p.description)}</textarea>
+    <label>Size aur Price (har line mein: Size | Price)</label>
+    <textarea rows="4" onchange="setSizes(${i},this.value)">${(p.sizes||[]).map(s=>s.size+' | '+s.price).join('\n')}</textarea>
+    <div class="row"><input type="checkbox" ${p.popular?'checked':''} onchange="setPopular(${i},this.checked)"><b>⭐ Most Popular</b></div>
+    <label>Photos Add Karo</label>
+    <input type="file" accept="image/*" multiple onchange="uploadImages(${i},this.files)">
+    <br><button class="del" onclick="delProduct(${i})">🗑 Ye Product Delete Karo</button>
+  </div>`).join('');
+}
+function setSizes(i,v){data.products[i].sizes=v.split('\n').filter(x=>x.trim()).map(x=>{let a=x.split('|');return{size:(a[0]||'').trim(),price:(a[1]||'').trim()};});}
+function setPopular(i,v){data.products.forEach(p=>p.popular=false);data.products[i].popular=v;render();}
+function addProduct(){data.products.push({id:'product
