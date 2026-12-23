@@ -1,0 +1,57 @@
+{
+  "products": [
+    {
+      "id": "date-palm",
+      "name": "Date Palm",
+      "description": "A classic UAE palm with a strong trunk and full crown. Ideal for villas, farms and large gardens.",
+      "popular": false,
+      "images": ["date-palm-01.webp", "date-palm-02.webp"],
+      "sizes": [
+        { "size": "2 meter", "price": "AED 800" },
+        { "size": "4 meter", "price": "AED 1,600" },
+        { "size": "6 meter", "price": "AED 2,400" }
+      ]
+    },
+    {
+      "id": "washingtonia",
+      "name": "Washingtonia Palm",
+      "description": "Tall, fast growing palm with a beautiful fan crown. Perfect for entrances, roadsides and large landscapes.",
+      "popular": true,
+      "images": ["washingtonia-01.webp"],
+      "sizes": [
+        { "size": "Per meter", "price": "AED 800 / meter" },
+        { "size": "Bulk quantity", "price": "AED 700 / meter" }
+      ]
+    },
+    {
+      "id": "wax-palm",
+      "name": "Wax Palm",
+      "description": "Elegant palm with a smooth trunk and graceful leaves. A premium choice for modern homes and gardens.",
+      "popular": false,
+      "images": ["wax-palm-01.webp"],
+      "sizes": [
+        { "size": "Per meter", "price": "AED 850 / meter" }
+      ]
+    },
+    {
+      "id": "coconut-palm",
+      "name": "Coconut Palm",
+      "description": "Tropical palm that gives a resort feeling to any garden or pool area.",
+      "popular": false,
+      "images": [],
+      "sizes": [
+        { "size": "Per meter", "price": "AED 999 / meter" }
+      ]
+    },
+    {
+      "id": "olive-tree",
+      "name": "Olive Tree",
+      "description": "Beautiful, hardy tree with silver green leaves. Ideal for courtyards and Mediterranean style gardens.",
+      "popular": false,
+      "images": [],
+      "sizes": [
+        { "size": "Per meter", "price": "AED 649 / meter" }
+      ]
+    }
+  ]
+}
